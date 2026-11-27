@@ -433,3 +433,259 @@ body {
   padding-left: 16px;
   line-height: 1.35;
 }
+
+/* Clases de diseño para diapositivas internas (desktop) */
+.grid-2col-intro {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(18px, 2.8vw, 38px);
+  align-items: center;
+}
+
+.grid-obj {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+  padding: 0 clamp(12px, 2vw, 30px);
+}
+
+.grid-scope {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(14px, 2vw, 28px);
+  align-items: center;
+}
+
+.grid-views {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 14px;
+}
+
+.views-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.views-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.views-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grid-arch {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: center;
+}
+
+.eq-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 20px);
+  flex-wrap: nowrap;
+  margin: auto 0;
+}
+
+.eq-box {
+  background: #FFFFFF;
+  border: 2px solid #104E2B;
+  border-radius: 6px;
+  padding: clamp(18px, 2.8vh, 30px) 16px;
+  width: 21%;
+  text-align: center;
+  box-shadow: 4px 4px 0 #86BFA0;
+}
+
+.eq-box-result {
+  background: #104E2B;
+  width: 23%;
+  color: #FFFFFF;
+}
+
+.eq-op {
+  font-size: 28px;
+  font-weight: 700;
+  color: #104E2B;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE PARA TABLETS Y CELULARES (<= 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  html,
+  body {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .slide-viewport {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    padding: 12px 14px 16px;
+    gap: 10px;
+    overflow: visible;
+  }
+
+  .sena-top-bar {
+    justify-content: space-between;
+    padding-right: 0;
+    margin-bottom: 6px;
+  }
+
+  .slide-section-title {
+    text-align: left;
+    font-size: 20px;
+  }
+
+  .sena-logo-corner {
+    position: static;
+    transform: none;
+    height: 36px;
+  }
+
+  .slide-content-frame,
+  .cover-card {
+    padding: 14px;
+    overflow: visible;
+  }
+
+  .cover-top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cover-title {
+    font-size: 22px;
+  }
+
+  .cover-subtitle {
+    font-size: 17px;
+  }
+
+  .cover-middle,
+  .grid-2col-intro,
+  .grid-obj,
+  .grid-scope,
+  .grid-views,
+  .grid-arch {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    height: auto;
+    padding: 4px 0;
+  }
+
+  #obj-svg {
+    display: none;
+  }
+
+  .quadrant-frame {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .q-tl,
+  .q-tr,
+  .q-bl {
+    border-right: none;
+    border-bottom: 1.2px solid var(--navy);
+  }
+
+  .illustration-stage {
+    min-height: 190px;
+  }
+
+  .views-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .views-thumbs {
+    flex-direction: row;
+    height: 82px;
+  }
+
+  .eq-row {
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .eq-box,
+  .eq-box-result {
+    width: 100%;
+    padding: 14px 12px;
+  }
+
+  .eq-op {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .cover-bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .closing-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .closing-contact {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    padding-left: 0;
+    padding-top: 10px;
+  }
+
+  .slide-footer-bar {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .slide-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .nav-select {
+    flex: 1;
+    max-width: 180px;
+    padding: 7px 6px;
+  }
+}

@@ -19,9 +19,9 @@
 
     <main class="slide-content-frame" style="gap:10px;">
       <!-- Pestañas para alternar entre las capturas reales dentro de la misma diapositiva -->
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+      <div class="views-header-row">
         <h2 class="frame-heading frame-heading-green" style="margin:0;">Evidencia Funcional del Sistema</h2>
-        <div style="display:flex;gap:8px;" id="view-tabs">
+        <div class="views-tabs" id="view-tabs">
           <button type="button" class="nav-btn" data-img="../assets/vista 1.png" data-cap="Vista 1 — Diligenciar Documento: Selección de formatos oficiales del despacho y motor IA Google Gemini." style="background:#39A900;color:#FFF;border-color:#39A900;">1. Selección de Formato</button>
           <button type="button" class="nav-btn" data-img="../assets/resultados.png" data-cap="Resultados IA — Detección automática de variables y vista previa editable para revisión e impresión.">2. Detección IA y Revisión</button>
           <button type="button" class="nav-btn" data-img="../assets/vista 2.png" data-cap="Vista 2 — Panel de Analítica y Control de Gestión: Monitoreo de expedientes resueltos, pendientes y devueltos.">3. Panel de Analítica</button>
@@ -29,7 +29,7 @@
       </div>
 
       <!-- Visor principal + miniaturas laterales -->
-      <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 220px;gap:14px;">
+      <div class="grid-views">
         <div style="display:flex;flex-direction:column;background:#F8FAFC;border:1.5px solid #14263C;border-radius:6px;padding:8px;min-height:0;">
           <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
             <img id="main-preview" src="../assets/vista 1.png" alt="Captura del sistema" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;" />
@@ -40,7 +40,7 @@
         </div>
 
         <!-- Miniaturas de las 3 capturas -->
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+        <div class="views-thumbs">
           <div class="thumb-card" data-target="0" style="flex:1;min-height:0;display:flex;flex-direction:column;background:#FFF;border:2px solid #39A900;border-radius:5px;padding:4px;cursor:pointer;overflow:hidden;">
             <img src="../assets/vista 1.png" alt="Vista 1" style="width:100%;flex:1;min-height:0;object-fit:cover;border-radius:3px;" />
             <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#14263C;margin-top:3px;text-align:center;">Vista 1 · Formatos</span>
