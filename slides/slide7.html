@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados — Vistas de la Aplicación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/template.css" />
+</head>
+<body data-slide="7">
+  <div class="slide-viewport">
+    <header class="sena-top-bar">
+      <h1 class="slide-section-title">Resultados – Aplicación Web</h1>
+      <img src="../assets/logo-sena-verde.png" alt="Logo SENA" class="sena-logo-corner" />
+    </header>
+
+    <main class="slide-content-frame" style="gap:10px;">
+      <!-- Pestañas para alternar entre las capturas reales dentro de la misma diapositiva -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+        <h2 class="frame-heading frame-heading-green" style="margin:0;">Evidencia Funcional del Sistema</h2>
+        <div style="display:flex;gap:8px;" id="view-tabs">
+          <button type="button" class="nav-btn" data-img="../assets/vista 1.png" data-cap="Vista 1 — Diligenciar Documento: Selección de formatos oficiales del despacho y motor IA Google Gemini." style="background:#39A900;color:#FFF;border-color:#39A900;">1. Selección de Formato</button>
+          <button type="button" class="nav-btn" data-img="../assets/resultados.png" data-cap="Resultados IA — Detección automática de variables y vista previa editable para revisión e impresión.">2. Detección IA y Revisión</button>
+          <button type="button" class="nav-btn" data-img="../assets/vista 2.png" data-cap="Vista 2 — Panel de Analítica y Control de Gestión: Monitoreo de expedientes resueltos, pendientes y devueltos.">3. Panel de Analítica</button>
+        </div>
+      </div>
+
+      <!-- Visor principal + miniaturas laterales -->
+      <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 220px;gap:14px;">
+        <div style="display:flex;flex-direction:column;background:#F8FAFC;border:1.5px solid #14263C;border-radius:6px;padding:8px;min-height:0;">
+          <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <img id="main-preview" src="../assets/vista 1.png" alt="Captura del sistema" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;" />
+          </div>
+          <p id="main-caption" style="margin:6px 0 0;font-size:clamp(11px,1.35vh,13px);font-weight:600;color:#14263C;text-align:center;">
+            Vista 1 — Diligenciar Documento: Selección de formatos oficiales del despacho y motor IA Google Gemini.
+          </p>
+        </div>
+
+        <!-- Miniaturas de las 3 capturas -->
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+          <div class="thumb-card" data-target="0" style="flex:1;min-height:0;display:flex;flex-direction:column;background:#FFF;border:2px solid #39A900;border-radius:5px;padding:4px;cursor:pointer;overflow:hidden;">
+            <img src="../assets/vista 1.png" alt="Vista 1" style="width:100%;flex:1;min-height:0;object-fit:cover;border-radius:3px;" />
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#14263C;margin-top:3px;text-align:center;">Vista 1 · Formatos</span>
+          </div>
+          <div class="thumb-card" data-target="1" style="flex:1;min-height:0;display:flex;flex-direction:column;background:#FFF;border:1.5px solid #CBD5E1;border-radius:5px;padding:4px;cursor:pointer;overflow:hidden;">
+            <img src="../assets/resultados.png" alt="Resultados IA" style="width:100%;flex:1;min-height:0;object-fit:cover;border-radius:3px;" />
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#14263C;margin-top:3px;text-align:center;">Resultados · IA</span>
+          </div>
+          <div class="thumb-card" data-target="2" style="flex:1;min-height:0;display:flex;flex-direction:column;background:#FFF;border:1.5px solid #CBD5E1;border-radius:5px;padding:4px;cursor:pointer;overflow:hidden;">
+            <img src="../assets/vista 2.png" alt="Vista 2 Analítica" style="width:100%;flex:1;min-height:0;object-fit:cover;border-radius:3px;" />
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#14263C;margin-top:3px;text-align:center;">Vista 2 · Analítica</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer-bar">
+      <span class="doc-code">GC-F-004V.10</span>
+      <nav class="slide-nav" id="slide-nav"></nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btns = Array.from(document.querySelectorAll('#view-tabs button'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-card'));
+      const mainImg = document.getElementById('main-preview');
+      const mainCap = document.getElementById('main-caption');
+
+      function selectView(idx) {
+        const b = btns[idx];
+        if (!b) return;
+        mainImg.src = b.dataset.img;
+        mainCap.textContent = b.dataset.cap;
+        btns.forEach((btn, i) => {
+          btn.style.background = i === idx ? '#39A900' : '#F4F6F8';
+          btn.style.color = i === idx ? '#FFFFFF' : '#14263C';
+          btn.style.borderColor = i === idx ? '#39A900' : '#CBD5E1';
+        });
+        thumbs.forEach((t, i) => {
+          t.style.border = i === idx ? '2px solid #39A900' : '1.5px solid #CBD5E1';
+        });
+      }
+
+      btns.forEach((b, i) => b.addEventListener('click', () => selectView(i)));
+      thumbs.forEach((t, i) => t.addEventListener('click', () => selectView(i)));
+    })();
+  </script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>

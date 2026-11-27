@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problema — Juzgado 4° de Familia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/template.css" />
+</head>
+<body data-slide="3">
+  <div class="slide-viewport">
+    <header class="sena-top-bar">
+      <h1 class="slide-section-title">Problema</h1>
+      <img src="../assets/logo-sena-verde.png" alt="Logo SENA" class="sena-logo-corner" />
+    </header>
+
+    <main class="slide-content-frame slide-tech-grid">
+      <h2 class="frame-heading">Cuello de Botella Documental (Problemática — Juzgado 4° de Familia)</h2>
+
+      <div class="quadrant-frame">
+        <section class="quadrant q-tl">
+          <div class="q-head">
+            <div>
+              <h2>Alta Carga Operativa y Pérdida de Tiempo</h2>
+              <p>Horas invertidas en copiar, pegar y ajustar formatos en lugar del análisis jurídico.</p>
+            </div>
+            <div class="warn-tri"><span>!</span></div>
+          </div>
+          <div class="illustration-stage" id="illus-carga"></div>
+        </section>
+
+        <section class="quadrant q-tr">
+          <div class="q-head">
+            <div>
+              <h2>Alto Riesgo de Errores Humanos</h2>
+              <p>Transcripción manual de radicados, cédulas, nombres y fechas genera reprocesos.</p>
+            </div>
+            <div class="warn-tri"><span>!</span></div>
+          </div>
+          <div class="illustration-stage" id="illus-errores"></div>
+        </section>
+
+        <section class="quadrant q-bl">
+          <div class="q-head">
+            <div>
+              <h2>Falta de Estandarización Documental</h2>
+              <p>Sin fuente única de plantillas, coexisten versiones distintas fuera de lineamientos.</p>
+            </div>
+            <div class="warn-tri"><span>!</span></div>
+          </div>
+          <div class="illustration-stage" id="illus-estandar"></div>
+        </section>
+
+        <section class="quadrant q-br">
+          <div class="q-head">
+            <div>
+              <h2>Congestión y Demora al Ciudadano</h2>
+              <p>Lentitud en la generación documental impacta procesos sensibles de familia.</p>
+            </div>
+            <div class="warn-tri"><span>!</span></div>
+          </div>
+          <div class="illustration-stage" id="illus-congestion"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="slide-footer-bar">
+      <span class="doc-code">GC-F-004V.10</span>
+      <nav class="slide-nav" id="slide-nav"></nav>
+    </footer>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>

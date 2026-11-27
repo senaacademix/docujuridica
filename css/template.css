@@ -1,0 +1,435 @@
+:root {
+  --sena-green: #39A900;
+  --sena-green-dark: #008200;
+  --sena-bg-green: #009B00;
+  --slate-title: #435368;
+  --navy: #14263C;
+  --navy-soft: #E9EEF4;
+  --gold: #9A7424;
+  --gold-soft: #F7F1E1;
+  --red: #A32626;
+  --red-soft: #FBEAEA;
+  --green: #1B6B43;
+  --green-soft: #E8F5EE;
+  --outer-bg: #F4F6F8;
+  --card-bg: #FFFFFF;
+  --grid-bg: #FAFBF9;
+  --ink: #161E29;
+  --muted: #4A5568;
+  --border: #CBD5E1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--outer-bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Lienzo maestro 100vw x 100vh con ondas sutiles planas estilo plantilla SENA */
+.slide-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(14px, 2vh, 24px) clamp(24px, 3.2vw, 48px) clamp(10px, 1.4vh, 18px);
+  background-color: var(--outer-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cpath d='M-50 120 Q 280 20 620 140 T 1250 90' fill='none' stroke='%23E5E9EF' stroke-width='1.2'/%3E%3Cpath d='M-50 145 Q 290 45 630 165 T 1250 115' fill='none' stroke='%23E5E9EF' stroke-width='1'/%3E%3Cpath d='M-50 560 Q 320 470 680 580 T 1250 520' fill='none' stroke='%23E5E9EF' stroke-width='1.2'/%3E%3Cpath d='M-50 585 Q 330 495 690 605 T 1250 545' fill='none' stroke='%23E5E9EF' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: cover;
+  overflow: hidden;
+}
+
+/* Cabecera estándar de diapositiva SENA */
+.sena-top-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(40px, 5.5vh, 56px);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+}
+
+.slide-section-title {
+  margin: 0;
+  font-size: clamp(20px, 3vh, 32px);
+  font-weight: 600;
+  color: var(--slate-title);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.sena-logo-corner {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: clamp(38px, 5.4vh, 54px);
+  width: auto;
+}
+
+/* Contenedor principal con cuadrícula técnica plana */
+.slide-content-frame {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(20, 38, 60, 0.05);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2vh, 24px) clamp(18px, 2.4vw, 32px);
+  overflow: hidden;
+}
+
+.slide-tech-grid {
+  background-color: var(--grid-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M 22 0 L 0 0 0 22' fill='none' stroke='%23E6EAE5' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.frame-heading {
+  margin: 0 0 clamp(8px, 1.2vh, 14px);
+  font-size: clamp(17px, 2.4vh, 26px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.frame-heading-green {
+  color: var(--green);
+}
+
+/* Cuadrícula 2x2 para Problema y Solución */
+.quadrant-frame {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.quadrant {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.6vw, 22px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.q-tl { border-right: 1.2px solid var(--navy); border-bottom: 1.2px solid var(--navy); }
+.q-tr { border-bottom: 1.2px solid var(--navy); }
+.q-bl { border-right: 1.2px solid var(--navy); }
+
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.q-head h2 {
+  margin: 0;
+  font-size: clamp(13.5px, 1.8vh, 18px);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.q-head p {
+  margin: 2px 0 0;
+  font-size: clamp(10.5px, 1.25vh, 13px);
+  color: var(--muted);
+}
+
+.warn-tri {
+  width: 26px;
+  height: 23px;
+  background-color: var(--green);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.warn-tri span {
+  color: #FFFFFF;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ok-badge {
+  width: 25px;
+  height: 25px;
+  background-color: var(--green);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.illustration-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.illustration-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Barra inferior discreta con código institucional y navegación entre pantallas */
+.slide-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(6px, 0.9vh, 10px);
+  min-height: 32px;
+}
+
+.doc-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #8A94A6;
+}
+
+.slide-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background-color: var(--outer-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover:not(.disabled) {
+  background-color: var(--sena-green);
+  border-color: var(--sena-green);
+  color: #FFFFFF;
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.nav-select {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+/* Diapositiva Portada (Slide 1) */
+.cover-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background-color: var(--card-bg);
+  border: 1px solid #E2E8F0;
+  padding: clamp(18px, 2.8vh, 34px) clamp(24px, 3.2vw, 44px);
+  min-height: 0;
+}
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cover-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vh, 38px);
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.15;
+}
+
+.cover-subtitle {
+  margin: 6px 0 0;
+  font-size: clamp(20px, 3.1vh, 32px);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cover-middle {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(16px, 2.2vw, 30px);
+  align-items: center;
+  min-height: 0;
+  height: 100%;
+  padding: 6px 0;
+}
+
+.cover-mockup {
+  background-color: #F8FAFC;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  height: 100%;
+  max-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.authors-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 20px);
+}
+
+.authors-block h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.6vh, 36px);
+  color: #0F172A;
+}
+
+.authors-group h3 {
+  margin: 0 0 6px;
+  font-size: clamp(16px, 2.3vh, 22px);
+  color: var(--navy);
+}
+
+.authors-group p {
+  margin: 3px 0;
+  font-size: clamp(15px, 2.15vh, 21px);
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.cover-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+  font-size: clamp(11px, 1.4vh, 13.5px);
+  font-weight: 600;
+}
+
+.sena-social {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.soc-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #334155;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sena-url {
+  color: var(--sena-green);
+  font-weight: 700;
+}
+
+/* Diapositiva Cierre SENA Verde (Slide 9) */
+.slide-closing {
+  background-color: var(--sena-bg-green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cpath d='M-50 80 Q 320 180 680 40 T 1250 130' fill='none' stroke='%2328B828' stroke-width='1.4'/%3E%3Cpath d='M-50 560 Q 350 450 740 590 T 1250 490' fill='none' stroke='%2328B828' stroke-width='1.4'/%3E%3C/svg%3E");
+  color: #FFFFFF;
+}
+
+.closing-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.8vh, 28px);
+}
+
+.closing-logo {
+  height: clamp(68px, 11vh, 110px);
+  filter: brightness(0) invert(1);
+}
+
+.closing-title {
+  margin: 0;
+  font-size: clamp(32px, 5.5vh, 52px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: #FFFFFF;
+}
+
+.closing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(12px, 2vw, 32px) 6px;
+  font-size: clamp(11px, 1.35vh, 13px);
+}
+
+.closing-contact {
+  border-left: 1.5px solid rgba(255, 255, 255, 0.7);
+  padding-left: 16px;
+  line-height: 1.35;
+}

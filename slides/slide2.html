@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Qué es DocuJurídica? — Juzgado 4° de Familia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/template.css" />
+</head>
+<body data-slide="2">
+  <div class="slide-viewport">
+    <header class="sena-top-bar">
+      <h1 class="slide-section-title">¿Qué es DocuJurídica?</h1>
+      <img src="../assets/logo-sena-verde.png" alt="Logo SENA" class="sena-logo-corner" />
+    </header>
+
+    <main class="slide-content-frame" style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:clamp(18px,2.8vw,38px);align-items:center;">
+      <!-- Dos capturas reales superpuestas estilo Slide 2 del PDF (Login + Vista 1) -->
+      <div style="position:relative;height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;">
+        <div style="width:82%;border:1.5px solid #CBD5E1;border-radius:6px;overflow:hidden;background:#FFF;box-shadow:0 4px 12px rgba(20,38,60,0.10);">
+          <img src="../assets/login.png" alt="Pantalla de Acceso al Despacho" style="width:100%;height:auto;display:block;" />
+        </div>
+        <div style="width:82%;margin-left:auto;margin-top:-12%;border:1.5px solid #14263C;border-radius:6px;overflow:hidden;background:#FFF;box-shadow:0 6px 16px rgba(20,38,60,0.16);z-index:2;">
+          <img src="../assets/vista 1.png" alt="Selección de Formato Oficial en DocuJurídica" style="width:100%;height:auto;display:block;" />
+        </div>
+      </div>
+
+      <!-- Descripción derecha fiel al formato Slide 2 del PDF -->
+      <div style="display:flex;align-items:center;justify-content:center;padding:8px 12px;">
+        <p style="margin:0;font-size:clamp(16px,2.5vh,24px);line-height:1.45;color:#111827;text-align:center;font-weight:500;">
+          <strong>DocuJurídica</strong> es una plataforma web de automatización documental asistida por IA (Google Gemini), diseñada para el <strong>Juzgado 4° de Familia de Oralidad</strong>, que centraliza formatos oficiales de la Rama Judicial, diligencia datos procesales sin errores y reduce la labor del equipo a una <strong>revisión rápida para su impresión y entrega oportuna</strong>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="slide-footer-bar">
+      <span class="doc-code">GC-F-004V.10</span>
+      <nav class="slide-nav" id="slide-nav"></nav>
+    </footer>
+  </div>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Objetivo — La Solución Sistémica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/template.css" />
+</head>
+<body data-slide="4">
+  <div class="slide-viewport">
+    <header class="sena-top-bar">
+      <h1 class="slide-section-title">Objetivo</h1>
+      <img src="../assets/logo-sena-verde.png" alt="Logo SENA" class="sena-logo-corner" />
+    </header>
+
+    <main class="slide-content-frame slide-tech-grid" style="position:relative;">
+      <h2 class="frame-heading">La Solución Sistémica y sus Pilares</h2>
+
+      <div id="obj-stage" style="position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:center;padding:0 clamp(12px,2vw,30px);">
+        <svg id="obj-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></svg>
+
+        <div id="obj-main" style="position:relative;z-index:2;background:#104E2B;color:#FFFFFF;padding:clamp(18px,2.8vh,30px);border:2px solid #FFFFFF;outline:2px solid #104E2B;">
+          <p style="margin:0;font-size:clamp(14px,2vh,19px);line-height:1.45;">
+            <strong>Objetivo General:</strong> Desarrollar una aplicación web con IA que automatice la generación y validación de documentos procesales en el <strong>Juzgado 4° de Familia</strong>, reduciendo la gestión a una revisión rápida para su impresión y entrega.
+          </p>
+        </div>
+
+        <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(10px,1.6vh,18px);">
+          <div class="pillar-card" id="pil-1" style="background:#EBF4EE;border:1.5px solid #14263C;padding:clamp(10px,1.4vh,14px) 16px;">
+            <strong style="display:block;font-size:clamp(13px,1.7vh,16px);color:#14263C;">Generación Automática con IA</strong>
+            <span style="font-size:clamp(11px,1.4vh,13.5px);color:#1E293B;">Redactar autos, oficios, actas y providencias en segundos.</span>
+          </div>
+          <div class="pillar-card" id="pil-2" style="background:#EBF4EE;border:1.5px solid #14263C;padding:clamp(10px,1.4vh,14px) 16px;">
+            <strong style="display:block;font-size:clamp(13px,1.7vh,16px);color:#14263C;">Exactitud de Datos Críticos</strong>
+            <span style="font-size:clamp(11px,1.4vh,13.5px);color:#1E293B;">Validar radicados, cédulas, nombres y fechas sin transcripción manual.</span>
+          </div>
+          <div class="pillar-card" id="pil-3" style="background:#EBF4EE;border:1.5px solid #14263C;padding:clamp(10px,1.4vh,14px) 16px;">
+            <strong style="display:block;font-size:clamp(13px,1.7vh,16px);color:#14263C;">Estandarización Rama Judicial</strong>
+            <span style="font-size:clamp(11px,1.4vh,13.5px);color:#1E293B;">Centralizar plantillas únicas actualizadas conforme a lineamientos.</span>
+          </div>
+          <div class="pillar-card" id="pil-4" style="background:#EBF4EE;border:1.5px solid #14263C;padding:clamp(10px,1.4vh,14px) 16px;">
+            <strong style="display:block;font-size:clamp(13px,1.7vh,16px);color:#14263C;">Revisión, Impresión y Entrega Ágil</strong>
+            <span style="font-size:clamp(11px,1.4vh,13.5px);color:#1E293B;">Acelerar respuesta en cuotas alimentarias, custodias y medidas.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer-bar">
+      <span class="doc-code">GC-F-004V.10</span>
+      <nav class="slide-nav" id="slide-nav"></nav>
+    </footer>
+  </div>
+
+  <script>
+    function drawObjConnectors() {
+      const stage = document.getElementById('obj-stage');
+      const svg = document.getElementById('obj-svg');
+      const main = document.getElementById('obj-main');
+      if (!stage || !svg || !main) return;
+      svg.innerHTML = '';
+      const s = stage.getBoundingClientRect();
+      const m = main.getBoundingClientRect();
+
+      ['pil-1', 'pil-2', 'pil-3', 'pil-4'].forEach((id, idx) => {
+        const p = document.getElementById(id).getBoundingClientRect();
+        const py = p.top - s.top + p.height / 2;
+        const px = p.left - s.left;
+        let d = '', sx = 0, sy = 0;
+
+        if (idx === 0) {
+          sx = m.left - s.left + m.width * 0.5;
+          sy = m.top - s.top - 3;
+          d = `M ${sx} ${sy} L ${sx} ${py} L ${px - 4} ${py}`;
+        } else if (idx === 3) {
+          sx = m.left - s.left + m.width * 0.5;
+          sy = m.bottom - s.top + 3;
+          d = `M ${sx} ${sy} L ${sx} ${py} L ${px - 4} ${py}`;
+        } else {
+          sx = m.right - s.left + 3;
+          sy = py;
+          d = `M ${sx} ${sy} L ${px - 4} ${py}`;
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#104E2B');
+        path.setAttribute('stroke-width', '1.8');
+        svg.appendChild(path);
+
+        [[sx, sy], [px - 4, py]].forEach(([cx, cy]) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', cx);
+          c.setAttribute('cy', cy);
+          c.setAttribute('r', '3.5');
+          c.setAttribute('fill', '#FFFFFF');
+          c.setAttribute('stroke', '#104E2B');
+          c.setAttribute('stroke-width', '1.8');
+          svg.appendChild(c);
+        });
+      });
+    }
+    window.addEventListener('DOMContentLoaded', drawObjConnectors);
+    window.addEventListener('resize', drawObjConnectors);
+  </script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>
